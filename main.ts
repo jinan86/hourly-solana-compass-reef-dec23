@@ -47,7 +47,9 @@ const BAND = 0.07;
 const BAND_LATE = 0.02;
 const STOP_LOSS = 0.09;
 const BENCH_BARS = 18;
-const MAX_SLIPPAGE_BPS = 2500;
+// Wide enough that a volatile next open fills instead of rejecting the
+// rotation outright; the modelled fee and impact are paid either way.
+const MAX_SLIPPAGE_BPS = 3000;
 
 /** Log closes per symbol, one entry per batch (null before its first bar). */
 const logHistory = new Map<string, (number | null)[]>();
